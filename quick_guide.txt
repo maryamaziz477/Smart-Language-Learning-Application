@@ -1,0 +1,170 @@
+========================================================================
+                      LINGUALEARN — QUICK GUIDE
+========================================================================
+
+Welcome to LinguaLearn, a premium standalone language-learning web
+application. This guide outlines the application architecture, feature 
+set, local storage mechanism, and guidelines on how to run and manage 
+the codebase.
+
+------------------------------------------------------------------------
+1. APPLICATION OVERVIEW
+------------------------------------------------------------------------
+LinguaLearn is a modern, high-fidelity language learning platform designed 
+to run entirely in the browser (100% offline-ready, client-side execution). 
+The platform supports learning five major languages:
+  - English (🇬🇧)
+  - Spanish (🇪🇸)
+  - French (🇫🇷)
+  - German (🇩🇪)
+  - Arabic (🇸🇦)
+
+Key educational layers include structured vocabulary flip cards, grammar 
+insights, interactive quizzes, spelling checks, competitive leaderboards, 
+and an AI Chat Tutor equipped with real-time pronunciation checking.
+
+------------------------------------------------------------------------
+2. DIRECTORY STRUCTURE & FILES
+------------------------------------------------------------------------
+The codebase is structured cleanly to separate UI (HTML), styling (CSS), 
+and application logic (JS):
+
+Lingualearn/
+│
+├── css/                           # STYLING (Vanilla CSS)
+│   ├── auth.css                   # Login & registration styling
+│   ├── dashboard.css              # Main hub layouts and progress widgets
+│   ├── landing.css                # Marketing landing page layouts
+│   ├── lesson.css                 # Flip-card study interface styles
+│   ├── quiz.css                   # Quiz & game modules styling
+│   ├── style.css                  # Core design tokens, dark mode, variables
+│   └── tutor.css                  # Chat messages and mic/tutor interfaces
+│
+├── js/                            # APPLICATION LOGIC (Vanilla JS)
+│   ├── auth-pages.js              # Renders Login & Register states
+│   ├── auth.js                    # Mock authentication session management
+│   ├── dashboard.js               # Dashboard statistics & multi-course progress
+│   ├── data.js                    # Database of course lessons, quizzes, languages
+│   ├── db.js                      # LocalStorage & Firebase database connector
+│   ├── landing.js                 # Interactive hero preview card animator
+│   ├── leaderboard.js             # Gamified user competition & ranks builder
+│   ├── lesson.js                  # 3D Flip Card study views controller
+│   ├── navigation.js              # Sidebar renderer & global back-link director
+│   ├── profile.js                 # Profile stats & user settings manager
+│   ├── quiz.js                    # Game modes: MCQs, Spelling, Matching Cards
+│   ├── speech.js                  # Speech Synthesis (TTS) wrapper
+│   ├── tutor.js                   # Free Chat & Guided Speech Recognition
+│   └── vocabulary.js              # Dedicated vocabulary list browser
+│
+├── index.html                     # Marketing Landing Page
+├── login.html                     # Sign In Page
+├── register.html                  # Sign Up / Registration Page
+├── dashboard.html                 # Main Learning Hub (Dashboard)
+├── lesson.html                    # Study Session interface
+├── vocabulary.html                # Built-in Dictionary & Study Deck
+├── quiz.html                      # Interactive Quizzing & Games
+├── leaderboard.html               # Global competitive standings
+├── profile.html                   # User profile stats and certificates
+├── tutor.html                     # AI Chat Tutor & Pronunciation Check
+├── capacitor.config.json          # Configuration parameters for mobile builds
+└── package.json                   # Project dependency definitions
+ 
+------------------------------------------------------------------------
+3. DETAILED PAGE COMPONENT GUIDE
+------------------------------------------------------------------------
+* index.html (Landing Page)
+  The entry point. Highlights app features, has a dynamic interactive preview 
+  card to sample different languages, and redirects to registration.
+
+* login.html & register.html (Authentication)
+  Secure forms hooked into `js/auth.js` to manage logins. Saves user 
+  credentials locally and automatically redirects to the dashboard.
+
+* dashboard.html (Learning Hub)
+  The central dashboard. 
+  - If no language is selected: Prompts selection of a course. The sidebar 
+    and mobile navigation are automatically hidden to keep users focused.
+  - If a course is active: Shows the current course progress, next lesson, 
+    and unlocks the navigation sidebar.
+  - Widget - "Progress Across All Courses": Renders progress tracking for all 
+    five languages (English, Spanish, French, German, and Arabic).
+
+* lesson.html (Study Deck)
+  Fosters learning through interactive 3D flip-cards. Features Text-to-Speech 
+  pronunciation using the Web Speech Synthesis API. Clicking a card flips 
+  it to show definitions and clean grammatical/usage examples.
+
+* quiz.html (Gamified Challenges)
+  Tests knowledge using three dynamic modes:
+  - Multiple Choice Questions (MCQ)
+  - Spelling Master (Type the words heard via Speech Synthesis)
+  - Match Cards (Memory matching game pairing terms with translations)
+
+* tutor.html (AI Chat Tutor & Speech Assessment)
+  Integrates a conversational bot (free-text chat and guided suggestions) 
+  paired with speech-to-text recognition.
+  - "Guided practice" prompts the user to read phrases aloud.
+  - Computes a pronunciation similarity percentage score.
+  - Uses Unicode NFD accent normalization to prevent accent mismatch errors.
+
+* vocabulary.html (Interactive Dictionary)
+  Allows users to review all vocabulary terms they have unlocked in their 
+  chosen language.
+
+* leaderboard.html (Rankings)
+  Displays a gamified ranking table where users compete with automated bots. 
+  Earn XP to rank up!
+
+* profile.html (User Profile & Certification)
+  Displays cumulative stats (total XP, completion percentage, active streak). 
+  Once a language is 100% completed, users can generate an official 
+  completion certificate directly on the page.
+
+------------------------------------------------------------------------
+4. TECH STACK & ENGINE INTEGRATIONS
+------------------------------------------------------------------------
+* Styling System:
+  A custom, high-fidelity responsive layout system built on top of CSS 
+  Variables (defined in `css/style.css`). Uses custom HSL color palettes 
+  and glassmorphism effects (e.g. background blur, glowing borders).
+
+* Speech Synthesis (TTS):
+  Uses the Webkit Speech Synthesis API (`window.speechSynthesis`). Configured 
+  in `js/speech.js` with natural learning rates (0.85x speed) tailored to 
+  the selected course language.
+
+* Speech Recognition (STT):
+  Uses the Webkit Speech Recognition API (`window.webkitSpeechRecognition`). 
+  Configured in `js/tutor.js` with features:
+  - Fresh Instantiation: Returns a fresh instance of SpeechRecognition on 
+    each trigger to avoid listener conflicts and invalid state errors.
+  - Unicode NFD Accent Strip: Accents and diacritics (like `í`, `ü`, `ç`) 
+    are removed using string normalization before comparisons.
+  - Initialization Labels: Displays "Initializing microphone..." on click, 
+    changing to "Listening... Speak now!" once the recording is active.
+
+* Database & Persistence:
+  Driven by a local layer (`js/db.js`). Syncs user progress to LocalStorage 
+  for offline usage and can connect to Firebase for remote persistence.
+
+------------------------------------------------------------------------
+5. HOW TO RUN THE APPLICATION
+------------------------------------------------------------------------
+1. Launch Locally:
+   Open `index.html` directly in a modern web browser (Google Chrome or 
+   Microsoft Edge are recommended for full Web Speech API compatibility).
+   
+2. Development Server (Optional):
+   You can run a local server (e.g. VS Code Live Server or python's built-in 
+   http.server) to view files:
+   `python -m http.server 8000`
+
+3. Mobile Packaging (Capacitor):
+   If you ever package this for Android or iOS:
+   - Run `npm install` to load dev CLI packages.
+   - Run `npm run build` to copy the files to `www/`.
+   - Run `npx cap sync` to synchronize dependencies into native folders.
+
+========================================================================
+                         END OF DOCUMENT
+========================================================================

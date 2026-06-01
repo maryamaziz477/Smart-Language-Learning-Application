@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XP Leaderboard — LinguaLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Inline styles for podium layouts */
+    .podium-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      margin: 30px auto 40px;
+      width: 100%;
+      max-width: 460px;
+    }
+    .podium-user-glow {
+      filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.4));
+    }
+    .leaderboard-list {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="global-sidebar"></aside>
+
+    <!-- Main Content Panel -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="header" id="global-header"></header>
+
+      <!-- Page Content -->
+      <main class="page-container fade-in">
+        
+        <div class="text-center">
+          <h2 class="section-title">Global Leaderboard</h2>
+          <p class="section-subtitle">Compete with other language learners worldwide. Earn XP by completing units and scoring on assessments.</p>
+        </div>
+
+        <!-- Visual Rank Podium (Ranks 1, 2, 3) -->
+        <div class="podium-container" id="leaderboard-podium"></div>
+
+        <!-- Scrollable ranks list (Ranks 4+) -->
+        <div class="leaderboard-list" id="leaderboard-rank-list"></div>
+
+      </main>
+
+      <!-- Tab Navigation (Mobile) -->
+      <nav class="mobile-tabs" id="global-mobile-tabs"></nav>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Assessment — LinguaLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="global-sidebar"></aside>
+
+    <!-- Main Content Panel -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="header" id="global-header"></header>
+
+      <!-- Page Content -->
+      <main class="page-container fade-in">
+        
+        <!-- Back Link -->
+        <a href="dashboard.html" class="back-link">‹ Abandon Quiz</a>
+
+        <!-- Quiz Progress Header -->
+        <div class="quiz-header">
+          <span class="label" id="quiz-type-label" style="margin-bottom: 0;">Multiple Choice Quiz</span>
+          <span class="quiz-progress-value" id="quiz-q-number">1 / 5</span>
+        </div>
+
+        <!-- Progress bar indicator -->
+        <div class="progress-track-bg" style="width: 100%; margin-bottom: 24px; height: 6px;">
+          <div class="progress-track-fill" id="quiz-progress-fill" style="width: 0%; height: 100%;"></div>
+        </div>
+
+        <!-- Question Title -->
+        <div class="quiz-question-box">
+          <h2 class="quiz-question-title" id="quiz-question-title">Question Text</h2>
+        </div>
+
+        <!-- Interactive Question Workspace -->
+        <div id="quiz-workspace"></div>
+
+        <!-- Action Panel (Submit / Next) -->
+        <div id="quiz-actions" style="margin-top: 20px;"></div>
+
+      </main>
+
+      <!-- Tab Navigation (Mobile) -->
+      <nav class="mobile-tabs" id="global-mobile-tabs"></nav>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

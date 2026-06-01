@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Conversation Tutor — LinguaLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tutor.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="global-sidebar"></aside>
+
+    <!-- Main Content Panel -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="header" id="global-header"></header>
+
+      <!-- Page Content -->
+      <main class="page-container fade-in">
+        
+        <!-- STATE 1: Tutor Selection Screen -->
+        <section id="tutor-selection-screen">
+          <h2 class="section-title">AI Conversation Partners</h2>
+          <p class="section-subtitle">Select an AI tutor character to practice speaking and structure dialogues in your target language.</p>
+          <div class="tutor-select-grid" id="tutors-select-grid"></div>
+        </section>
+
+        <!-- STATE 2: Interactive Chat Screen (Hidden initially) -->
+        <section id="tutor-chat-screen" style="display: none; flex-direction: column; gap: 20px; width: 100%;">
+          
+          <a href="tutor.html" class="back-link" style="margin-bottom: 0;">← Change Partner</a>
+
+          <div class="chat-window">
+            <!-- Header status row -->
+            <div class="chat-header" style="justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 16px;">
+                <div class="chat-header-avatar" id="chat-avatar-mini">👩‍🏫</div>
+                <div class="chat-header-info">
+                  <div class="chat-header-name" id="chat-tutor-name">Tutor Name</div>
+                  <div class="chat-header-status">Online & Speaking</div>
+                </div>
+              </div>
+              <div class="chat-mode-toggle" style="display: flex; gap: 8px;">
+                <button class="btn btn-primary" id="btn-mode-guided" style="padding: 6px 12px; font-size: 11px; font-family: var(--font-display); width: auto; height: auto;">Guided Dialogue</button>
+                <button class="btn btn-outline" id="btn-mode-free" style="padding: 6px 12px; font-size: 11px; font-family: var(--font-display); width: auto; height: auto;">Free Chat</button>
+              </div>
+            </div>
+
+            <!-- Messages area -->
+            <div class="chat-messages-area" id="chat-messages"></div>
+
+            <!-- Dynamic choices box -->
+            <div class="chat-suggestions" id="chat-suggestions-box"></div>
+
+            <!-- Free-form Chat Input Bar -->
+            <div class="chat-input-bar" id="chat-input-container" style="display: none; align-items: center; gap: 8px;">
+              <input type="text" class="form-input" id="chat-user-input" placeholder="Type your response..." style="flex: 1;">
+              <button class="btn btn-outline" id="chat-mic-btn" style="width: 48px; height: 48px; padding: 0; border-radius: 50%; font-size: 18px; display: flex; align-items: center; justify-content: center;" title="Voice Input">🎙️</button>
+              <button class="btn btn-primary" id="chat-send-btn" style="width: auto; padding: 0 20px; font-size: 14px; font-family: var(--font-display); height: 48px;">Send ✈️</button>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+      <!-- Tab Navigation (Mobile) -->
+      <nav class="mobile-tabs" id="global-mobile-tabs"></nav>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/tutor.js"></script>
+</body>
+</html>

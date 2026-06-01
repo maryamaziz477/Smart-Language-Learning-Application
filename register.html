@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — LinguaLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    /* Inline spinner styles */
+    .loading-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="auth-body">
+
+  <div class="auth-container fade-in">
+    <!-- Header -->
+    <div class="auth-header">
+      <div class="auth-logo">🌐</div>
+      <h1 class="auth-title">LinguaLearn</h1>
+      <p class="auth-subtitle">Join us and start your language journey today</p>
+    </div>
+
+    <!-- Alert Panel -->
+    <div id="auth-alert" style="display: none;"></div>
+
+    <!-- Register Card -->
+    <div class="card auth-card">
+      <h2 class="auth-card-title">Create Account</h2>
+      <form id="register-form">
+        <div class="input-group">
+          <label class="input-label" for="username">Username</label>
+          <div class="input-wrapper">
+            <input class="form-input" type="text" id="username" placeholder="maryam_aziz" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="fullname">Full Name</label>
+          <div class="input-wrapper">
+            <input class="form-input" type="text" id="fullname" placeholder="Maryam Aziz" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="email">Email Address</label>
+          <div class="input-wrapper">
+            <input class="form-input" type="email" id="email" placeholder="maryam@example.com" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="password">Password (Min 6 chars)</label>
+          <div class="input-wrapper">
+            <input class="form-input" type="password" id="password" placeholder="••••••••" required>
+            <button type="button" class="password-toggle-btn" title="Toggle visibility">🙈</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="confirm-password">Confirm Password</label>
+          <div class="input-wrapper">
+            <input class="form-input" type="password" id="confirm-password" placeholder="••••••••" required>
+            <button type="button" class="password-toggle-btn" title="Toggle visibility">🙈</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">Create Account</button>
+      </form>
+
+      <div class="or-divider">
+        <div class="or-line"></div>
+        <span>or</span>
+        <div class="or-line"></div>
+      </div>
+
+      <a href="login.html" class="btn btn-outline" style="width: 100%;">Sign In Instead</a>
+    </div>
+
+    <div class="auth-footer-link">
+      <a href="index.html" class="auth-link">← Back to Homepage</a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>

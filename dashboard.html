@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LinguaLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="global-sidebar"></aside>
+
+    <!-- Main Content Panel -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="header" id="global-header"></header>
+
+      <!-- Page Content -->
+      <main class="page-container fade-in">
+        
+        <!-- SECTION 1: Choose Language View (Hidden by default) -->
+        <section id="choose-language-section" style="display: none;">
+          <h2 class="section-title">Welcome to LinguaLearn</h2>
+          <p class="section-subtitle">Choose a language course to start your learning journey.</p>
+          <div class="lang-grid" id="languages-select-grid"></div>
+        </section>
+
+        <!-- SECTION 2: Main Learning Dashboard View (Hidden by default) -->
+        <section id="active-dashboard-section" style="display: none;">
+          <a class="back-link" id="dashboard-back-to-languages" style="margin-bottom: 16px; display: none;">← Change Course / Language</a>
+          <div id="dashboard-banner-container"></div>
+          <div id="dashboard-progress-container"></div>
+          <div id="dashboard-multi-progress-container"></div>
+          <div id="dashboard-widgets-container"></div>
+          
+          <h3 class="section-title" style="font-size: 20px; margin-bottom: 16px;">Course Lessons</h3>
+          <div class="lesson-list" id="dashboard-lessons-list"></div>
+        </section>
+
+      </main>
+
+      <!-- Tab Navigation (Mobile) -->
+      <nav class="mobile-tabs" id="global-mobile-tabs"></nav>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

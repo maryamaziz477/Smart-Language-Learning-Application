@@ -1,0 +1,11 @@
+{
+  "appId": "com.example.lingualearn",
+  "appName": "LinguaLearn",
+  "webDir": "./",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

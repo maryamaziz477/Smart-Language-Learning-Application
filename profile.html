@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile — LinguaLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Profile specific inline classes */
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .profile-avatar-large {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: var(--text-bright);
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    }
+    .stat-dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .stat-item-card {
+      border-top: 3.5px solid var(--color-primary);
+      padding: 16px 20px;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      font-family: var(--font-display);
+      color: var(--text-bright);
+      margin-top: 4px;
+    }
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .danger-zone-card {
+      border-color: rgba(239, 68, 68, 0.2);
+      background-color: rgba(239, 68, 68, 0.03);
+      padding: 24px;
+      margin-top: 30px;
+    }
+    @media (max-width: 576px) {
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 16px;
+      }
+      .stat-dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="global-sidebar"></aside>
+
+    <!-- Main Content Panel -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="header" id="global-header"></header>
+
+      <!-- Page Content -->
+      <main class="page-container fade-in">
+        
+        <!-- User Personal Header -->
+        <div class="card profile-card">
+          <div class="profile-avatar-large" id="profile-initial">M</div>
+          <div>
+            <h2 id="profile-name" style="font-size: 22px; margin-bottom: 4px;">User Name</h2>
+            <p class="muted" id="profile-email" style="font-size: 13.5px; margin-bottom: 10px;">email@example.com</p>
+            <div id="profile-target-lang" style="display: inline-flex; align-items: center; gap: 8px;"></div>
+          </div>
+        </div>
+
+        <!-- Analytics Overview Stats -->
+        <h3 class="section-title" style="font-size: 18px; margin-bottom: 12px;">Your Learning Stats</h3>
+        <div class="stat-dashboard-grid">
+          <div class="card stat-item-card" style="border-top-color: var(--color-primary);">
+            <span class="label">Completed Units</span>
+            <div class="stat-value" id="stat-lessons-done">0 / 11</div>
+          </div>
+          <div class="card stat-item-card" style="border-top-color: var(--color-accent);">
+            <span class="label">Average Quiz Score</span>
+            <div class="stat-value" id="stat-avg-score">—</div>
+          </div>
+          <div class="card stat-item-card" style="border-top-color: var(--color-warning);">
+            <span class="label">Starred Vocabulary Words</span>
+            <div class="stat-value" id="stat-vocab-count">0</div>
+          </div>
+          <div class="card stat-item-card" style="border-top-color: var(--color-success);">
+            <span class="label">Unlocked Milestones</span>
+            <div class="stat-value" id="stat-achievements-count">0 / 6</div>
+          </div>
+        </div>
+
+        <!-- Certificate graduation slot -->
+        <div id="profile-certificate-box" style="margin-bottom: 30px;"></div>
+
+        <!-- Badges / Achievements -->
+        <h3 class="section-title" style="font-size: 18px; margin-bottom: 12px;">Course Achievements</h3>
+        <div class="achievements-grid" id="profile-achievements-grid"></div>
+
+        <!-- Danger/Admin Options Zone -->
+        <div class="card danger-zone-card">
+          <h4 style="color: var(--color-danger); font-size: 16px; margin-bottom: 4px;">Danger Zone</h4>
+          <p class="muted" style="font-size: 13px; margin-bottom: 16px;">Perform administrative operations on your profile. These operations cannot be undone.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-outline" onclick="window.Auth.logout()" style="width: auto; padding: 10px 20px; font-size: 13px;">Log Out Session</button>
+            <button class="btn btn-danger" id="btn-reset-data" style="width: auto; padding: 10px 20px; font-size: 13px;">Reset Course Data</button>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Tab Navigation (Mobile) -->
+      <nav class="mobile-tabs" id="global-mobile-tabs"></nav>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

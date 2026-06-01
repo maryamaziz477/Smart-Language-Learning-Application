@@ -1,0 +1,13 @@
+{
+  "name": "lingualearn",
+  "version": "1.0.0",
+  "description": "LinguaLearn web app packaged for Android via Capacitor",
+  "scripts": {
+    "build": "echo 'No build step required for static site'",
+    "android": "npx cap add android && npx cap copy && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^5.0.0",
+    "@capacitor/cli": "^5.0.0"
+  }
+}

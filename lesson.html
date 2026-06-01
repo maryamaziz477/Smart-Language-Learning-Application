@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson — LinguaLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lesson.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="global-sidebar"></aside>
+
+    <!-- Main Content Panel -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="header" id="global-header"></header>
+
+      <!-- Page Content -->
+      <main class="page-container fade-in">
+        
+        <!-- Back Link -->
+        <a href="dashboard.html" class="back-link">‹ Back to Lessons</a>
+
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+          <div>
+            <h2 class="section-title" id="lesson-title">Lesson Title</h2>
+            <p class="section-subtitle" style="margin-bottom: 0;">Tap card to reveal translation and examples</p>
+          </div>
+          <span class="lesson-type-badge" id="lesson-type-badge">Vocabulary</span>
+        </div>
+
+        <!-- Flashcards Workspace -->
+        <div class="cards-container">
+          <!-- 3D Flip Card -->
+          <div class="flip-card" id="flip-card-el">
+            <div class="flip-inner">
+              
+              <!-- Front Face -->
+              <div class="flip-face flip-front">
+                <div class="flip-front-word" id="card-word">Word</div>
+                <div class="flip-front-hint">Tap to reveal translation →</div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="flip-face flip-back">
+                <div class="flip-back-translation" id="card-translation">Translation</div>
+                <div class="flip-back-example-box">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                    <div class="example-label" style="margin-bottom: 0;">Context Example:</div>
+                    <button class="btn-speak-example" id="btn-speak-example-icon" title="Hear Example Sentence" style="background: none; border: none; color: var(--color-accent); cursor: pointer; font-size: 13px; padding: 2px;">🔊</button>
+                  </div>
+                  <div class="example-text" id="card-example-text">Example sentence in context.</div>
+                </div>
+                <button class="btn-speak-tts" id="btn-speak-tts-icon" title="Hear Pronunciation">🔊</button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Card Nav Controls -->
+          <div class="card-nav">
+            <button class="card-nav-btn" id="btn-prev-card" title="Previous Card">‹</button>
+            <div class="card-indicator" id="card-indicator">1 / 5</div>
+            <button class="card-nav-btn" id="btn-next-card" title="Next Card">›</button>
+          </div>
+
+          <!-- Bottom progress indicator inside lesson -->
+          <div class="progress-track-bg" style="width: 100%; max-width: 440px; margin-top: 20px; height: 6px;">
+            <div class="progress-track-fill" id="lesson-progress-fill" style="width: 20%; height: 100%;"></div>
+          </div>
+
+          <!-- Action Completed Button -->
+          <div class="lesson-completion-box" id="lesson-completion-box"></div>
+        </div>
+
+      </main>
+
+      <!-- Tab Navigation (Mobile) -->
+      <nav class="mobile-tabs" id="global-mobile-tabs"></nav>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/lesson.js"></script>
+</body>
+</html>
